@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aryan Realty — Curated residential villas, penthouses, and modern apartments with transparent pricing and verified advisors." />
+  <title>Aryan Realty | Curated Homes &amp; Property Listings</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Aryan Realty Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5.5 9.5V20h13V9.5" />
+            <path d="M10 20v-6h4v6" />
+          </svg>
+        </span>
+        <span class="brand-name">Aryan Realty</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#properties">Properties</a></li>
+          <li><a href="#highlights">Why Us</a></li>
+          <li><a href="#agents">Agents</a></li>
+          <li><a href="#inquiry">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="#inquiry" class="btn btn-primary header-cta">Book a Tour</a>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Hero Banner -->
+    <section id="top" class="hero" aria-labelledby="hero-heading">
+      <div class="hero-media">
+        <img
+          src="images/hero-villa.jpg"
+          alt="Contemporary glass-and-stone residence illuminated at dusk with landscaped lawn"
+          width="1600"
+          height="900"
+        />
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-content">
+        <p class="hero-kicker">Verified Residential &amp; Investment Portfolio</p>
+        <h1 id="hero-heading">Find a Home That Matches Your Pace</h1>
+        <p class="hero-tagline">
+          Explore architectural apartments, garden villas, and sunlit residences across prime urban neighborhoods.
+        </p>
+        <div class="hero-actions">
+          <a href="#properties" class="btn btn-primary">Explore Properties</a>
+          <a href="#agents" class="btn btn-ghost">Meet Advisors</a>
+        </div>
+
+        <!-- Visual Filter Bar (Static UI, No JS Required) -->
+        <form class="quick-search" action="#properties" method="get" aria-label="Quick Property Search">
+          <div class="field">
+            <label for="quick-location">Location</label>
+            <input id="quick-location" name="location" type="text" placeholder="e.g., Sector Chi-4, Golf Course Rd" />
+          </div>
+          <div class="field">
+            <label for="quick-type">Property Type</label>
+            <select id="quick-type" name="type">
+              <option value="all">All Types</option>
+              <option value="apartment">Apartment</option>
+              <option value="villa">Villa</option>
+              <option value="penthouse">Penthouse</option>
+              <option value="townhouse">Townhouse</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="quick-budget">Max Budget</label>
+            <select id="quick-budget" name="budget">
+              <option value="any">Any Price</option>
+              <option value="1.5cr">Up to ₹1.5 Cr</option>
+              <option value="3cr">Up to ₹3.0 Cr</option>
+              <option value="5cr">Up to ₹5.0 Cr</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary search-submit">Search</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Core Section 1: Properties Grid + Filter Sidebar -->
+    <section id="properties" class="section properties-section" aria-labelledby="properties-heading">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Featured Listings</span>
+            <h2 id="properties-heading">Latest Properties</h2>
+          </div>
+          <p class="section-subtitle">
+            Handpicked homes with floor-plan clarity, natural light, and direct advisor walkthroughs.
+          </p>
+        </div>
+
+        <div class="catalog-layout">
+          <aside class="filter-sidebar" aria-label="Filter Properties">
+            <div class="filter-header">
+              <h3>Refine Listings</h3>
+              <span class="filter-badge">Visual Filters</span>
+            </div>
+
+            <form class="sidebar-form" action="#properties" method="get">
+              <fieldset class="filter-group">
+                <legend>Listing Status</legend>
+                <label class="check-item">
+                  <input type="checkbox" name="status" value="sale" checked />
+                  <span>For Sale</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="status" value="rent" />
+                  <span>For Rent</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="status" value="ready" checked />
+                  <span>Ready to Move</span>
+                </label>
+              </fieldset>
+
+              <fieldset class="filter-group">
+                <legend>Bedrooms</legend>
+                <div class="pill-group">
+                  <label class="pill-option">
+                    <input type="radio" name="beds" value="any" checked />
+                    <span>Any</span>
+                  </label>
+                  <label class="pill-option">
+                    <input type="radio" name="beds" value="2" />
+                    <span>2 BHK</span>
+                  </label>
+                  <label class="pill-option">
+                    <input type="radio" name="beds" value="3" />
+                    <span>3 BHK</span>
+                  </label>
+                  <label class="pill-option">
+                    <input type="radio" name="beds" value="4+" />
+                    <span>4+ BHK</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="filter-group">
+                <label for="price-range">Price Ceiling</label>
+                <select id="price-range" name="price">
+                  <option value="all">All Price Ranges</option>
+                  <option value="under-1cr">Under ₹1.0 Cr</option>
+                  <option value="1cr-2.5cr">₹1.0 Cr – ₹2.5 Cr</option>
+                  <option value="2.5cr-5cr">₹2.5 Cr – ₹5.0 Cr</option>
+                  <option value="5cr-plus">₹5.0 Cr+</option>
+                </select>
+              </div>
+
+              <fieldset class="filter-group">
+                <legend>Amenities</legend>
+                <label class="check-item">
+                  <input type="checkbox" name="amenity" value="pool" checked />
+                  <span>Swimming Pool</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="amenity" value="gym" />
+                  <span>Fitness Club</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="amenity" value="parking" checked />
+                  <span>Covered Parking</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="amenity" value="garden" />
+                  <span>Private Terrace / Garden</span>
+                </label>
+              </fieldset>
+
+              <button type="submit" class="btn btn-secondary full-width">Apply Filters</button>
+            </form>
+          </aside>
+
+          <div class="property-grid" role="list">
+            <!-- Property 1 -->
+            <article class="property-card" role="listitem">
+              <div class="card-media">
+                <img
+                  src="images/prop-penthouse.jpg"
+                  alt="Bright sky penthouse living room with floor-to-ceiling windows and city skyline view"
+                  width="800"
+                  height="520"
+                />
+                <span class="badge badge-sale">For Sale</span>
+                <span class="gallery-count" aria-label="6 photos available">6 Photos</span>
+              </div>
+              <div class="card-body">
+                <div class="card-top">
+                  <p class="price">₹3.45 Cr</p>
+                  <span class="prop-tag">Sky Penthouse</span>
+                </div>
+                <h3 class="card-title">The Crest Sky Residence</h3>
+                <p class="card-location">Golf Course Extension, Sector 62</p>
+                <ul class="card-specs" aria-label="Property specifications">
+                  <li>4 Beds</li>
+                  <li>4 Baths</li>
+                  <li>3,150 sq.ft</li>
+                </ul>
+                <div class="card-footer">
+                  <span class="agent-mini">Listed by Rohan Verma</span>
+                  <a href="#inquiry" class="card-link">Schedule Visit &rarr;</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Property 2 -->
+            <article class="property-card" role="listitem">
+              <div class="card-media">
+                <img
+                  src="images/prop-courtyard.jpg"
+                  alt="Modern low-rise apartment living space with warm oak flooring and indoor greenery"
+                  width="800"
+                  height="520"
+                />
+                <span class="badge badge-rent">For Rent</span>
+                <span class="gallery-count" aria-label="5 photos available">5 Photos</span>
+              </div>
+              <div class="card-body">
+                <div class="card-top">
+                  <p class="price">₹68,000<span class="price-unit">/mo</span></p>
+                  <span class="prop-tag">Apartment</span>
+                </div>
+                <h3 class="card-title">Oakwood Park Corner Flat</h3>
+                <p class="card-location">Sector Chi-4, Greater Noida</p>
+                <ul class="card-specs" aria-label="Property specifications">
+                  <li>3 Beds</li>
+                  <li>3 Baths</li>
+                  <li>1,890 sq.ft</li>
+                </ul>
+                <div class="card-footer">
+                  <span class="agent-mini">Listed by Meera Nair</span>
+                  <a href="#inquiry" class="card-link">Schedule Visit &rarr;</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Property 3 -->
+            <article class="property-card" role="listitem">
+              <div class="card-media">
+                <img
+                  src="images/prop-loft.jpg"
+                  alt="Minimalist urban loft with high ceilings, kitchen island, and warm pendant lighting"
+                  width="800"
+                  height="520"
+                />
+                <span class="badge badge-sale">For Sale</span>
+                <span class="gallery-count" aria-label="8 photos available">8 Photos</span>
+              </div>
+              <div class="card-body">
+                <div class="card-top">
+                  <p class="price">₹1.65 Cr</p>
+                  <span class="prop-tag">Urban Loft</span>
+                </div>
+                <h3 class="card-title">Atelier Row Studio &amp; Loft</h3>
+                <p class="card-location">Jaypee Greens Belt, Greater Noida</p>
+                <ul class="card-specs" aria-label="Property specifications">
+                  <li>2 Beds</li>
+                  <li>2 Baths</li>
+                  <li>1,540 sq.ft</li>
+                </ul>
+                <div class="card-footer">
+                  <span class="agent-mini">Listed by Kabir Malhotra</span>
+                  <a href="#inquiry" class="card-link">Schedule Visit &rarr;</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Property 4 -->
+            <article class="property-card" role="listitem">
+              <div class="card-media">
+                <img
+                  src="images/prop-townhouse.jpg"
+                  alt="Two-story brick and glass townhouse entrance with private patio seating"
+                  width="800"
+                  height="520"
+                />
+                <span class="badge badge-sale">For Sale</span>
+                <span class="gallery-count" aria-label="7 photos available">7 Photos</span>
+              </div>
+              <div class="card-body">
+                <div class="card-top">
+                  <p class="price">₹4.80 Cr</p>
+                  <span class="prop-tag">Garden Villa</span>
+                </div>
+                <h3 class="card-title">Cedar Grove Courtyard Villa</h3>
+                <p class="card-location">DLF Phase IV, Gurugram</p>
+                <ul class="card-specs" aria-label="Property specifications">
+                  <li>4 Beds</li>
+                  <li>5 Baths</li>
+                  <li>4,100 sq.ft</li>
+                </ul>
+                <div class="card-footer">
+                  <span class="agent-mini">Listed by Rohan Verma</span>
+                  <a href="#inquiry" class="card-link">Schedule Visit &rarr;</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Section 2: Why Choose Us & Metrics -->
+    <section id="highlights" class="section highlights-section" aria-labelledby="highlights-heading">
+      <div class="container">
+        <div class="section-heading centered">
+          <span class="eyebrow">Why Choose Us</span>
+          <h2 id="highlights-heading">Built on Transparency &amp; Local Insight</h2>
+          <p class="section-subtitle">
+            Every listing goes through title verification, accurate carpet-area checks, and honest neighborhood notes.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </div>
+            <h3>Verified Titles</h3>
+            <p>Clear RERA registration, occupancy checks, and zero hidden brokerage surprises.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 3" />
+              </svg>
+            </div>
+            <h3>Guided Walkthroughs</h3>
+            <p>Flexible weekday and weekend visits tailored to your commute and family schedule.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 3v18h18" />
+                <path d="m7 14 4-4 3 3 5-6" />
+              </svg>
+            </div>
+            <h3>Neighborhood Comps</h3>
+            <p>Side-by-side price-per-sq.ft context, rental yield estimates, and school proximity.</p>
+          </article>
+        </div>
+
+        <dl class="stats-bar" aria-label="Platform Statistics">
+          <div class="stat-item">
+            <dt>Properties Placed</dt>
+            <dd>1,240+</dd>
+          </div>
+          <div class="stat-item">
+            <dt>Satisfied Families</dt>
+            <dd>980+</dd>
+          </div>
+          <div class="stat-item">
+            <dt>Active Micro-Markets</dt>
+            <dd>18</dd>
+          </div>
+          <div class="stat-item">
+            <dt>Avg. Response Time</dt>
+            <dd>&lt; 2 hrs</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Core Section 3: Featured Agents -->
+    <section id="agents" class="section agents-section" aria-labelledby="agents-heading">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Trusted Advisors</span>
+            <h2 id="agents-heading">Featured Real Estate Agents</h2>
+          </div>
+          <p class="section-subtitle">
+            Work directly with specialists who know building layouts, society rules, and fair market values.
+          </p>
+        </div>
+
+        <div class="agents-grid">
+          <article class="agent-card">
+            <img
+              src="images/agent-rohan.jpg"
+              alt="Portrait of Rohan Verma, Senior Luxury &amp; Villa Advisor"
+              width="400"
+              height="400"
+              class="agent-avatar"
+            />
+            <h3>Rohan Verma</h3>
+            <p class="agent-role">Senior Luxury &amp; Villa Specialist</p>
+            <p class="agent-bio">9+ years advising buyers on independent villas, penthouses, and gated estates.</p>
+            <a href="#inquiry" class="btn btn-outline">Request Callback</a>
+          </article>
+
+          <article class="agent-card">
+            <img
+              src="images/agent-meera.jpg"
+              alt="Portrait of Meera Nair, Residential Leasing &amp; Family Homes Lead"
+              width="400"
+              height="400"
+              class="agent-avatar"
+            />
+            <h3>Meera Nair</h3>
+            <p class="agent-role">Family Apartments &amp; Leasing Lead</p>
+            <p class="agent-bio">Focuses on move-in-ready 2–4 BHK homes near metro corridors and schools.</p>
+            <a href="#inquiry" class="btn btn-outline">Request Callback</a>
+          </article>
+
+          <article class="agent-card">
+            <img
+              src="images/agent-kabir.jpg"
+              alt="Portrait of Kabir Malhotra, Commercial &amp; Investment Consultant"
+              width="400"
+              height="400"
+              class="agent-avatar"
+            />
+            <h3>Kabir Malhotra</h3>
+            <p class="agent-role">Investment &amp; Growth Corridors</p>
+            <p class="agent-bio">Helps first-time buyers and investors evaluate appreciation and rental demand.</p>
+            <a href="#inquiry" class="btn btn-outline">Request Callback</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Section 4: Property Inquiry Form -->
+    <section id="inquiry" class="section inquiry-section" aria-labelledby="inquiry-heading">
+      <div class="container inquiry-layout">
+        <div class="inquiry-copy">
+          <span class="eyebrow">Get in Touch</span>
+          <h2 id="inquiry-heading">Schedule a Viewing or Request Details</h2>
+          <p>
+            Share your preferred neighborhood, budget, or questions about any listing. An advisor will follow up with floor plans and viewing slots.
+          </p>
+          <ul class="inquiry-perks">
+            <li>Floor plan PDFs &amp; amenity sheets</li>
+            <li>On-site or video walkthrough options</li>
+            <li>Zero obligation to proceed</li>
+          </ul>
+        </div>
+
+        <form class="inquiry-form" action="#" method="post">
+          <div class="form-row">
+            <div class="field">
+              <label for="buyer-name">Full Name</label>
+              <input id="buyer-name" name="name" type="text" placeholder="Enter your full name" required />
+            </div>
+            <div class="field">
+              <label for="buyer-email">Email Address</label>
+              <input id="buyer-email" name="email" type="email" placeholder="you@example.com" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="buyer-phone">Phone Number</label>
+              <input id="buyer-phone" name="phone" type="tel" placeholder="+91 98765 43210" required />
+            </div>
+            <div class="field">
+              <label for="buyer-interest">Interested In</label>
+              <select id="buyer-interest" name="interest">
+                <option value="crest-penthouse">The Crest Sky Residence (₹3.45 Cr)</option>
+                <option value="oakwood-flat">Oakwood Park Corner Flat (₹68k/mo)</option>
+                <option value="atelier-loft">Atelier Row Studio &amp; Loft (₹1.65 Cr)</option>
+                <option value="cedar-villa">Cedar Grove Courtyard Villa (₹4.80 Cr)</option>
+                <option value="general">General Buying / Renting Advice</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="buyer-message">Message or Preferred Timing</label>
+            <textarea
+              id="buyer-message"
+              name="message"
+              rows="4"
+              placeholder="Tell us your preferred visit day, budget, or questions..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary full-width">Send Inquiry</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="brand brand-light">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5" />
+              <path d="M5.5 9.5V20h13V9.5" />
+              <path d="M10 20v-6h4v6" />
+            </svg>
+          </span>
+          <span class="brand-name">Aryan Realty</span>
+        </a>
+        <p>Curated homes and transparent property guidance across Delhi NCR.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#properties">Latest Properties</a></li>
+          <li><a href="#highlights">Why Choose Us</a></li>
+          <li><a href="#agents">Featured Agents</a></li>
+          <li><a href="#inquiry">Schedule a Tour</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p>hello@aryanrealty.example</p>
+        <p>+91 11 4000 2840</p>
+        <div class="social-links" aria-label="Social Media Links">
+          <a href="#top" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <a href="#top" aria-label="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+              <rect x="2" y="9" width="4" height="12" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+          </a>
+          <a href="#top" aria-label="X (Twitter)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4l16 16" />
+              <path d="M20 4L4 20" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container bottom-inner">
+        <p>&copy; 2026 Aryan Realty. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
